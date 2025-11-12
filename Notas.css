@@ -1,0 +1,237 @@
+:root {
+            --bg-color: #f7f9fc;
+            --main-bg: #ffffff;
+            --text-color: #333;
+            --note-orange: #ff914d;
+            --note-yellow: #ffc94d;
+            --note-purple: #9c4dff;
+            --note-blue: #4dc2ff;
+            --note-green: #a0ff4d;
+            --note-red: #ff4d4d;
+            --dot-size: 10px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            width: 90%;
+            max-width: 1200px;
+            height: 90vh;
+            background-color: var(--main-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        /* --- Barra Lateral (Sidebar) --- */
+        .sidebar {
+            width: 80px;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-right: 1px solid #eee;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: var(--text-color);
+        }
+
+        .create-menu {
+            position: relative;
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .add-button {
+            width: 40px;
+            height: 40px;
+            background-color: var(--text-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            line-height: 40px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+
+        .color-palette {
+            position: absolute;
+            top: 50px; 
+            display: none; 
+            flex-direction: column;
+            align-items: center;
+            padding-top: 10px;
+        }
+
+        .color-palette.visible {
+            display: flex;
+        }
+
+        .color-dot {
+            width: var(--dot-size);
+            height: var(--dot-size);
+            border-radius: 50%;
+            margin-bottom: 15px;
+            opacity: 0.7;
+            cursor: pointer;
+            transition: transform 0.1s, opacity 0.1s;
+        }
+
+        .color-dot:hover {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        .dot-orange { background-color: var(--note-orange); }
+        .dot-yellow { background-color: var(--note-yellow); }
+        .dot-purple { background-color: var(--note-purple); }
+        .dot-blue { background-color: var(--note-blue); }
+        .dot-green { background-color: var(--note-green); }
+
+        /* --- Contenido Principal (Main) --- */
+        .main-content {
+            flex-grow: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .search-bar {
+            padding: 8px 15px;
+            border: none;
+            background-color: var(--bg-color);
+            border-radius: 10px;
+            font-size: 14px;
+            color: var(--text-color);
+        }
+
+        h1 {
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--text-color);
+            margin: 0;
+            margin-top: -10px;
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        /* --- Tarjeta de Nota --- */
+        .note-card {
+            padding: 20px;
+            border-radius: 15px;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+            color: white;
+        }
+
+        .note-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Contenido editable */
+        .note-content, .note-date {
+            font-weight: 500;
+            line-height: 1.4;
+            outline: none; 
+            border: none;
+            background-color: transparent;
+            cursor: pointer; /* Cursor de puntero para indicar interactividad */
+            padding: 0;
+            margin: 0;
+            display: block; /* Para que la fecha ocupe su espacio */
+        }
+        
+        .note-content {
+            font-size: 16px;
+            min-height: 60px;
+        }
+        
+        /* Estilo para cuando un campo está en modo edición */
+        [contenteditable="true"] {
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.5);
+            cursor: text;
+        }
+
+
+        .note-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 15px;
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .date-and-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .note-date {
+            font-weight: 300;
+            margin-right: 15px;
+            font-size: 12px;
+        }
+
+        .edit-button, .delete-button {
+            padding: 5px 8px;
+            border: none;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: rgba(0, 0, 0, 0.2);
+            color: white;
+            transition: background-color 0.1s;
+            margin-left: 5px; /* Espacio entre botones */
+        }
+        
+        .delete-button {
+            background-color: rgba(255, 0, 0, 0.3); /* Un poco más de rojo para Delete */
+        }
+        
+        .edit-button:hover, .delete-button:hover {
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        /* Estilos de color para las notas (clases CSS) */
+        .color-orange { background-color: var(--note-orange); }
+        .color-yellow { background-color: var(--note-yellow); }
+        .color-purple { background-color: var(--note-purple); }
+        .color-blue { background-color: var(--note-blue); }
+        .color-green { background-color: var(--note-green); }
+        .color-red { background-color: var(--note-red); }

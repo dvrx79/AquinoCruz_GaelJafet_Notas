@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notas</title>
+    <link rel="stylesheet" href="Notas.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">Docket</div>
+            
+            <div class="create-menu">
+                <button id="addNoteBtn" class="add-button">+</button>
+                
+                <div id="colorPalette" class="color-palette">
+                    <div class="color-dot dot-orange" data-color-class="color-orange"></div>
+                    <div class="color-dot dot-yellow" data-color-class="color-yellow"></div>
+                    <div class="color-dot dot-purple" data-color-class="color-purple"></div>
+                    <div class="color-dot dot-blue" data-color-class="color-blue"></div>
+                    <div class="color-dot dot-green" data-color-class="color-green"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <input type="text" class="search-bar" placeholder="Buscar">
+            </div>
+
+            <h1>Notas</h1>
+
+            <div id="notesGrid" class="notes-grid">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        const notesGrid = document.getElementById('notesGrid');
+        const addNoteBtn = document.getElementById('addNoteBtn');
+        const colorPalette = document.getElementById('colorPalette');
+        const colorDots = colorPalette.querySelectorAll('.color-dot');
+        
+        let noteCounter = 0; 
+
+        function getFecha() {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date().toLocaleDateString('en-US', options).replace(/,/g, '');
+        }
+        
+        function modoEditar(element, esEditable) {
+            element.setAttribute('contenteditable', esEditable ? 'true' : 'false');
+            if (esEditable) {
+                element.focus();
+            } else {
+                element.blur();
+            }
+        }
+
+        // --- Lógica del Menú Desplegable ---
+        addNoteBtn.addEventListener('click', () => {
+            colorPalette.classList.toggle('visible');
+        });
+
+        // --- Lógica de Creación de Notas ---
+
+        function crearNota(colorClass) {
+            noteCounter++;
+            
+            const card = document.createElement('div');
+            card.className = `note-card ${colorClass}`;
+            card.id = `note-${noteCounter}`; 
+
+            const content = document.createElement('p');
+            content.className = 'note-content';
+            content.textContent = 'Nueva nota...';
+            content.setAttribute('contenteditable', 'true');
+
+            const footer = document.createElement('div');
+            footer.className = 'note-footer';
+            
+            const dateAndActions = document.createElement('div');
+            dateAndActions.className = 'date-and-actions';
+
+            const spanFecha = document.createElement('span');
+            spanFecha.className = 'note-date';
+            spanFecha.textContent = getFecha();
+            spanFecha.setAttribute('contenteditable', 'false');
+
+            spanFecha.addEventListener('click', () => {
+                if (spanFecha.getAttribute('contenteditable') === 'false') {
+                    modoEditar(spanFecha, true);
+                }
+            });
+            spanFecha.addEventListener('blur', () => {
+                modoEditar(spanFecha, false);
+            });
+            
+
+            const botonEditar = document.createElement('button');
+            botonEditar.className = 'edit-button';
+            botonEditar.textContent = 'Guardar';
+            
+            const botonEliminar = document.createElement('button');
+            botonEliminar.className = 'delete-button';
+            botonEliminar.textContent = 'Eliminar';
+            
+            botonEditar.addEventListener('click', function() {
+                const esEditable = content.getAttribute('contenteditable') === 'false';
+                modoEditar(content, esEditable);
+                modoEditar(spanFecha, esEditable);
+                botonEditar.textContent = esEditable ? 'Guardar' : 'Editar';
+            });
+            
+            botonEliminar.addEventListener('click', function() {
+                card.parentNode.removeChild(card);
+            });
+
+            dateAndActions.appendChild(spanFecha);
+            footer.appendChild(dateAndActions);
+            footer.appendChild(botonEditar);
+            footer.appendChild(botonEliminar); 
+            card.appendChild(content);
+            card.appendChild(footer);
+            notesGrid.prepend(card);
+            colorPalette.classList.remove('visible');
+        }
+
+        colorDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const selectedColor = dot.getAttribute('data-color-class');
+                crearNota(selectedColor);
+            });
+        });
+        
+    </script>
+</body>
+</html>
